@@ -1,0 +1,334 @@
+routes:
+  -
+    id: ory-kratos-public-svc
+    uris: 
+      - /self-service/*
+      - /sessions/*
+    upstream:
+      nodes:
+        "192.168.24.101:4433": 1
+      type: roundrobin
+  -
+    id: vlo-fe
+    uris: 
+      - /trang-chu
+      - /login
+      - /
+      - /quan-ly-tai-khoan
+      - /duyet-thu-cong
+      - /template-thong-bao
+      - /chinh-sach-va-quy-dinh
+      - /danh-muc/*
+    upstream:
+      nodes:
+        "192.168.24.103:8613": 1
+      type: roundrobin
+
+  -
+    id: ory-support-private-svc
+    uris: 
+      - /api/identities
+      - /api/identities/*
+      - /self-service/logout/api
+    upstream:
+      nodes:
+        "192.168.24.101:4435": 1
+      type: roundrobin
+    plugins:
+      forward-auth:
+        uri: http://ory-oathkeeper-1:4456/decisions/auth-internal-service
+        request_headers:
+          - "Authorization"
+        upstream_headers:
+          - "Authorization"
+          - "X-Identity-Id"
+          - "X-Identity-Traits"
+          - "X-Session-Id"
+          - "X-Device-Id"
+        status_code: 401
+        message: "Unauthorized"
+
+  -
+    id: ory-support-public-svc
+    uris: 
+      - /api/identities:checkExistence
+    upstream:
+      nodes:
+        "192.168.24.101:4435": 1
+      type: roundrobin
+
+  -
+    id: vlo-search-route
+    uris: 
+      - /v1/search-histories
+      - /v1/search-histories/*
+      - /v1/search/bank-accounts
+      - /v1/search/bank-accounts/*
+      - /v1/search/phone-numbers
+      - /v1/search/phone-numbers/*
+      - /v1/user-searches/searchers
+      - /v1/user-searches/searchers/*
+    upstream:
+      nodes:
+        "192.168.24.103:8606": 1
+      type: roundrobin
+    plugins:
+      forward-auth:
+        uri: http://ory-oathkeeper-1:4456/decisions/auth-internal-service
+        request_headers:
+          - "Authorization"
+        upstream_headers:
+          - "Authorization"
+          - "X-Identity-Id"
+          - "X-Identity-Traits"
+        status_code: 401
+        message: "Unauthorized"
+  
+  -
+    id: vlo-contact-svc
+    uris:
+      - /v1/contacts
+      - /v1/contacts/*
+      - /v1/name
+      - /v1/name/*
+      - /v1/phone-number-names
+      - /v1/phone-number-names/*
+      - /v1/bank-account-blacklist
+      - /v1/bank-account-blacklist/*
+      - /v1/spam-list
+      - /v1/spam-list/*
+      - /v1/key-exchange/server-public-key
+      - /v1/tax
+      - /v1/tax/*
+      - /v1/contact-request
+      - /v1/contact-request/*
+      - /v1/countries/*
+      - /v1/banks/*
+    upstream:
+      nodes:
+        "192.168.24.103:8607": 1
+      type: roundrobin
+    plugins:
+      forward-auth:
+        uri: http://ory-oathkeeper-1:4456/decisions/auth-internal-service
+        request_headers:
+          - "Authorization"
+        upstream_headers:
+          - "Authorization"
+          - "X-Identity-Id"
+          - "X-Identity-Traits"
+        status_code: 401
+        message: "Unauthorized"
+  
+  -
+    id: vlo-logging-svc
+    uris:
+      - /v1/logs
+      - /v1/logs/*
+    upstream:
+      nodes:
+        "192.168.24.103:8605": 1
+      type: roundrobin
+    plugins:
+      forward-auth:
+        uri: http://ory-oathkeeper-1:4456/decisions/auth-internal-service
+        request_headers:
+          - "Authorization"
+        upstream_headers:
+          - "Authorization"      
+          - "X-Identity-Id"
+          - "X-Identity-Traits"
+        status_code: 401
+        message: "Unauthorized"
+
+  -
+    id: vlo-cms-svc
+    uris:
+      - /v1/logging
+      - /v1/logging/*
+      - /v1/policy
+      - /v1/policy/*
+      - /v1/cms
+      - /v1/cms/*
+      - /cms/v1
+      - /cms/v1/*
+    upstream:
+      nodes:
+        "192.168.24.103:8604": 1
+      type: roundrobin
+    plugins:
+      forward-auth:
+        uri: http://ory-oathkeeper-1:4456/decisions/auth-internal-service
+        request_headers:
+          - "Authorization"
+        upstream_headers:
+          - "Authorization"
+          - "X-Identity-Id"
+          - "X-Identity-Traits"
+        status_code: 401
+        message: "Unauthorized"
+
+  -
+    id: vlo-contacts-public-svc
+    uris:
+      - /v1/countries
+      - /v1/banks
+      - /public/countries
+      - /public/banks
+    upstream:
+      nodes:
+        "192.168.24.103:8607": 1
+      type: roundrobin
+      
+  -
+    id: vlo-pir-svc
+    uris:
+      - /*
+    upstream:
+      nodes:
+        "192.168.24.103:8612": 1
+      type: roundrobin
+    
+
+  -
+    id: vlo-score-svc
+    uris:
+      - /v1/scores
+      - /v1/scores/*
+      - /v1/external/scores
+      - /v1/external/scores/*
+    upstream:
+      nodes:
+        "192.168.24.103:8603": 1
+      type: roundrobin
+    plugins:
+      forward-auth:
+        uri: http://ory-oathkeeper-1:4456/decisions/auth-internal-service
+        request_headers:
+          - "Authorization"
+        upstream_headers:
+          - "Authorization"
+          - "X-Identity-Id"
+          - "X-Identity-Traits"
+        status_code: 401
+        message: "Unauthorized"
+
+  -
+    id: vlo-user-svc
+    uris:
+      - /v1/users
+      - /v1/users/* 
+      - /internal/v1
+      - /internal/v1/*
+      - /v1/profiles
+      - /v1/profiles/*
+      - /v1/profiles/me/private-mode
+      - /v1/preferences
+      - /v1/preferences/*
+      - /v1/block-settings
+      - /v1/block-settings/*
+      - /v1/view-histories
+      - /v1/view-histories/*
+      - /v1/family-relationships
+      - /v1/family-relationships/*
+      - /v1/social-media-links
+      - /v1/social-media-links/*
+    upstream:
+      nodes:
+        "192.168.24.103:8602": 1
+      type: roundrobin
+    methods:
+      - POST
+      - GET
+      - PUT
+      - DELETE
+      - PATCH
+    plugins:
+      forward-auth:
+        uri: http://ory-oathkeeper-1:4456/decisions/auth-internal-service
+        request_headers:
+          - "Authorization"
+        upstream_headers:
+          - "Authorization"
+          - "X-Identity-Id"
+          - "X-Identity-Traits"
+        status_code: 401
+        message: "Unauthorized"
+
+  -
+    id: vlo-otp-svc
+    uris:
+      - /v1/user-send-sms
+      - /v1/user-send-sms/*
+      - /v1/otp
+      - /v1/otp/*
+    upstream:
+      nodes:
+        "192.168.24.103:8601": 1
+      type: roundrobin
+    plugins:
+      forward-auth:
+        uri: http://ory-oathkeeper-1:4456/decisions/auth-internal-service
+        request_headers:
+          - "Authorization"
+        upstream_headers:
+          - "Authorization"
+          - "X-Identity-Id"
+          - "X-Identity-Traits"
+        status_code: 401
+        message: "Unauthorized"
+
+  -
+    id: vlo-report-svc
+    uris:
+      - /v1/phone-numbers
+      - /v1/phone-numbers/*
+    upstream:
+      nodes:
+        "192.168.24.103:8609": 1
+      type: roundrobin
+    plugins:
+      forward-auth:
+        uri: http://ory-oathkeeper-1:4456/decisions/auth-internal-service
+        request_headers:
+          - "Authorization"
+        upstream_headers:
+          - "Authorization"
+          - "X-Identity-Id"
+          - "X-Identity-Traits"
+        status_code: 401
+        message: "Unauthorized"
+
+  -
+    id: vlo-file-svc
+    uris: 
+      - /v1/file
+      - /v1/file/*
+    upstream:
+      nodes:
+        "192.168.24.103:8611": 1
+      type: roundrobin
+
+  -
+    id: vlo-analysis-svc
+    uris:
+      - /analysis/*
+    upstream:
+      nodes:
+        "192.168.24.101:4436": 1
+      type: roundrobin
+    plugins:
+      forward-auth:
+        uri: http://ory-oathkeeper-1:4456/decisions/auth-internal-service
+        request_headers:
+          - "Authorization"
+        upstream_headers:
+          - "Authorization"
+          - "X-Identity-Id"
+          - "X-Identity-Traits"
+          - "X-Session-Id"
+          - "X-Device-Id"
+        status_code: 401
+        message: "Unauthorized"
+
+#END

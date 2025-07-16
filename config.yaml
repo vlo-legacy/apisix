@@ -1,0 +1,25 @@
+apisix:
+  node_listen: 9080
+  enable_admin: false         # disable Admin API if you're using declarative config only
+  config_center: yaml         # IMPORTANT: use YAML mode
+  allow_admin:
+    - 0.0.0.0/0
+
+nginx_config:
+  error_log: "/dev/stdout"
+  access_log: "/dev/stdout"
+  http:
+    client_max_body_size: 10m
+    client_body_buffer_size: 10m
+
+deployment:
+  role: data_plane
+  role_data_plane:
+    config_provider: yaml     # required for declarative config
+
+etcd:
+  host:
+    - "http://ory-etcd-1:2379"
+  prefix: "/apisix"    
+  
+  
