@@ -11,6 +11,19 @@ routes:
       nodes:
         "192.168.24.101:4433": 1
       type: roundrobin
+    plugins:
+      cors:
+        allow_origins: "https://cms-vlo.osdev.cloud,https://api6-vlo.osdev.cloud"
+        allow_methods: "GET,POST,PUT,DELETE,PATCH,HEAD,OPTIONS"
+        allow_headers: "DNT,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range,Authorization,Accept,Origin,X-CSRF-Token"
+        allow_credentials: true
+        max_age: 1728000
+      proxy-rewrite:
+        headers:
+          set:
+            X-Forwarded-Host: "$host"
+            X-Forwarded-Proto: "https"
+            X-Forwarded-For: "$remote_addr"
   -
     id: ory-support-private-svc
     hosts:
