@@ -97,7 +97,8 @@ routes:
       - /v1/bank-account-blacklist/*
       - /v1/spam-list
       - /v1/spam-list/*
-      - /v1/key-exchange/server-public-key
+      - /v1/key-exchange
+      - /v1/key-exchange/*
       - /v1/tax
       - /v1/tax/*
       - /v1/contact-request
