@@ -21,6 +21,9 @@ routes:
 
   -
     id: ory-support-private-svc
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
     uris: 
       - /api/identities
       - /api/identities/*
@@ -45,6 +48,9 @@ routes:
 
   -
     id: ory-support-public-svc
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
     uris: 
       - /api/identities:checkExistence
     upstream:
@@ -54,6 +60,9 @@ routes:
 
   -
     id: vlo-search-route
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
     uris: 
       - /v1/search-histories
       - /v1/search-histories/*
@@ -81,6 +90,9 @@ routes:
   
   -
     id: vlo-contact-svc
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
     uris:
       - /v1/contacts
       - /v1/contacts/*
@@ -118,6 +130,9 @@ routes:
   
   -
     id: vlo-logging-svc
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
     uris:
       - /v1/logs
       - /v1/logs/*
@@ -139,6 +154,9 @@ routes:
 
   -
     id: vlo-cms-svc
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
     uris:
       - /v1/logging
       - /v1/logging/*
@@ -166,6 +184,9 @@ routes:
 
   -
     id: vlo-contacts-public-svc
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
     uris:
       - /v1/countries
       - /v1/banks
@@ -178,6 +199,9 @@ routes:
       
   -
     id: vlo-pir-svc
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
     uris:
       - /*
     upstream:
@@ -188,6 +212,9 @@ routes:
 
   -
     id: vlo-score-svc
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
     uris:
       - /v1/scores
       - /v1/scores/*
@@ -211,6 +238,9 @@ routes:
 
   -
     id: vlo-user-svc
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
     uris:
       - /v1/users
       - /v1/users/* 
@@ -253,6 +283,9 @@ routes:
 
   -
     id: vlo-otp-svc
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
     uris:
       - /v1/user-send-sms
       - /v1/user-send-sms/*
@@ -276,6 +309,9 @@ routes:
 
   -
     id: vlo-report-svc
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
     uris:
       - /v1/phone-numbers
       - /v1/phone-numbers/*
@@ -297,6 +333,9 @@ routes:
 
   -
     id: vlo-file-svc
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
     uris: 
       - /v1/file
       - /v1/file/*
@@ -307,6 +346,9 @@ routes:
 
   -
     id: vlo-analysis-svc
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
     uris:
       - /analysis/*
     upstream:
