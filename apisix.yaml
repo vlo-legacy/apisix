@@ -351,12 +351,50 @@ routes:
     hosts:
       - api6-vlo.osdev.cloud
     uris:
-      - /*
+      - /.well-known/private-token-issuer-directory
+      - /token-key-for-user-token
+      - /issue
+      - /key
+      - /queries
+      - /config
     upstream:
       nodes:
         "192.168.24.103:8612": 1
       type: roundrobin
-
+    plugins:
+      serverless-pre-function:
+        phase: access
+        functions:
+          - |
+              return function ()
+                local uri = ngx.var.uri
+                if uri ~= "/token-key-for-user-token" and uri ~= "/issue" then
+                  return
+                end
+                local h = ngx.req.get_headers()["Authorization"]
+                if h and h:find("Bearer ") == 1 then
+                  local enc = h:sub(8)
+                  local dec_first = ngx.decode_base64(enc)
+                  if dec_first then
+                    ngx.req.set_header("Authorization", "Bearer " .. dec_first)
+                  else
+                    ngx.log(ngx.ERR, "base64 decode failed: ", enc)
+                  end
+                end
+              end
+      forward-auth:
+        uri: http://ory-oathkeeper-1:4456/decisions/auth-internal-service
+        request_headers:
+          - "Authorization"
+        upstream_headers:
+          - "Authorization"
+          - "X-Identity-Id"
+          - "X-Identity-Traits"
+          - "X-Session-Id"
+          - "X-Device-Id"
+          - "User-Tier"
+        status_code: 401
+        message: "Unauthorized"
   -
     id: vlo-fe
     hosts:
