@@ -1,6 +1,9 @@
 routes:
   -
     id: ory-kratos-public-svc
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
     uris: 
       - /self-service/*
       - /sessions/*
@@ -8,17 +11,6 @@ routes:
       nodes:
         "192.168.24.101:4433": 1
       type: roundrobin
-  -
-    id: vlo-fe
-    hosts:
-      - cms-vlo.osdev.cloud
-    uris: 
-      - /
-    upstream:
-      nodes:
-        "192.168.24.103:8613": 1
-      type: roundrobin
-
   -
     id: ory-support-private-svc
     hosts:
@@ -198,19 +190,6 @@ routes:
       type: roundrobin
       
   -
-    id: vlo-pir-svc
-    hosts:
-      - api6-vlo.osdev.cloud
-      - cms-vlo.osdev.cloud
-    uris:
-      - /*
-    upstream:
-      nodes:
-        "192.168.24.103:8612": 1
-      type: roundrobin
-    
-
-  -
     id: vlo-score-svc
     hosts:
       - api6-vlo.osdev.cloud
@@ -368,5 +347,28 @@ routes:
           - "X-Device-Id"
         status_code: 401
         message: "Unauthorized"
+
+  -
+    id: vlo-pir-svc
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
+    uris:
+      - /*
+    upstream:
+      nodes:
+        "192.168.24.103:8612": 1
+      type: roundrobin
+
+  -
+    id: vlo-fe
+    hosts:
+      - cms-vlo.osdev.cloud
+    uris: 
+      - /
+    upstream:
+      nodes:
+        "192.168.24.103:8613": 1
+      type: roundrobin
 
 #END
