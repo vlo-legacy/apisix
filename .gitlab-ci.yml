@@ -15,7 +15,7 @@ deploy_apisix_config:
   before_script:
     - apk add --no-cache sshpass openssh-client
   script:
-    - sshpass -p "$PASSWORD" scp -o StrictHostKeyChecking=no apisix/apisix.yaml $USER@$HOST:$REMOTE_PATH
+    - sshpass -p "$PASSWORD" scp -o StrictHostKeyChecking=no apisix.yaml $USER@$HOST:$REMOTE_PATH
     - sshpass -p "$PASSWORD" ssh -o StrictHostKeyChecking=no $USER@$HOST "cd /root/ory && docker compose restart apisix"
   only:
     - dev
