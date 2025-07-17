@@ -155,13 +155,6 @@ routes:
       - api6-vlo.osdev.cloud
       - cms-vlo.osdev.cloud
     uris:
-      - /v1/logging
-      - /v1/logging/*
-      - /v1/policy
-      - /v1/policy/*
-      - /v1/cms
-      - /v1/cms/*
-      - /cms/v1
       - /cms/v1/*
     upstream:
       nodes:
