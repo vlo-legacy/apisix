@@ -11,7 +11,7 @@ routes:
   -
     id: vlo-fe
     hosts:
-      - cms.api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
     uris: 
       - /
     upstream:
