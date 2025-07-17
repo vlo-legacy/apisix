@@ -358,15 +358,25 @@ routes:
       type: roundrobin     
        
   -
-    id: vlo-pir-svc
+    id: vlo-query-pir-svc
+    hosts:
+      - api6-vlo.osdev.cloud
+    uris:
+      - /key
+      - /queries
+      - /config
+    upstream:
+      nodes:
+        "192.168.24.103:8612": 1
+      type: roundrobin
+
+  -
+    id: vlo-conect-pir-svc
     hosts:
       - api6-vlo.osdev.cloud
     uris:
       - /token-key-for-user-token
       - /issue
-      - /key
-      - /queries
-      - /config
     upstream:
       nodes:
         "192.168.24.103:8612": 1
