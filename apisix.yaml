@@ -13,7 +13,7 @@ routes:
     hosts:
       - cms-vlo.osdev.cloud
     uris: 
-      - /
+      - /*
     upstream:
       nodes:
         "192.168.24.103:8613": 1
