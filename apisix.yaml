@@ -362,7 +362,7 @@ routes:
       - /analysis/*
     upstream:
       nodes:
-        "192.168.24.101:4436": 1
+        "192.168.24.103:4436": 1
       type: roundrobin
     plugins:
       forward-auth:
