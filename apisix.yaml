@@ -309,17 +309,49 @@ routes:
         message: "Unauthorized"
 
   -
-    id: vlo-file-svc
+    id: vlo-public-file-svc
     hosts:
       - api6-vlo.osdev.cloud
       - cms-vlo.osdev.cloud
     uris: 
       - /v1/file
       - /v1/file/*
+    methods:
+      - GET
     upstream:
       nodes:
         "192.168.24.103:8611": 1
       type: roundrobin
+
+  -
+    id: vlo-private-file-svc
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
+    uris: 
+      - /v1/file
+      - /v1/file/*
+    methods:
+      - POST
+      - PUT
+      - DELETE
+    upstream:
+      nodes:
+        "192.168.24.103:8611": 1
+      type: roundrobin
+    plugins:
+      forward-auth:
+        uri: http://ory-oathkeeper-1:4456/decisions/auth-internal-service
+        request_headers:
+          - "Authorization"
+        upstream_headers:
+          - "Authorization"
+          - "X-Identity-Id"
+          - "X-Identity-Traits"
+          - "X-Session-Id"
+          - "X-Device-Id"
+        status_code: 401
+        message: "Unauthorized"
 
   -
     id: vlo-analysis-svc
