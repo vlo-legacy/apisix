@@ -316,17 +316,6 @@ routes:
     uris: 
       - /v1/file
       - /v1/file/*
-    plugins:
-      forward-auth:
-        uri: http://ory-oathkeeper-1:4456/decisions/auth-internal-service
-        request_headers:
-          - "Authorization"
-        upstream_headers:
-          - "Authorization"
-          - "X-Identity-Id"
-          - "X-Identity-Traits"
-        status_code: 401
-        message: "Unauthorized"
     upstream:
       nodes:
         "192.168.24.103:8611": 1
