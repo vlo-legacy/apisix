@@ -173,6 +173,19 @@ routes:
         message: "Unauthorized"
 
   -
+    id: vlo-cms-public-svc
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
+    uris:
+      - /cms/v1/policy/webview/
+      - /cms/v1/policy/webview/*
+    upstream:
+      nodes:
+        "192.168.24.103:8604": 1
+      type: roundrobin
+
+  -
     id: vlo-contacts-public-svc
     hosts:
       - api6-vlo.osdev.cloud
