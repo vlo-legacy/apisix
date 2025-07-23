@@ -109,6 +109,12 @@ routes:
       - /v1/contact-request/*
       - /v1/countries/*
       - /v1/banks/*
+    methods:
+      - POST
+      - GET
+      - PUT
+      - DELETE
+      - PATCH
     upstream:
       nodes:
         "192.168.24.103:8607": 1
