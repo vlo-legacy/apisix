@@ -476,5 +476,27 @@ routes:
       nodes:
         "192.168.24.103:8613": 1
       type: roundrobin
+  -
+    id: vlo-notification-route
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
+    uris: 
+      - /v1/notifications/*
+    upstream:
+      nodes:
+        "192.168.24.103:8610": 1
+      type: roundrobin
+    plugins:
+      forward-auth:
+        uri: http://192.168.24.103:4456/decisions/auth-internal-service
+        request_headers:
+          - "Authorization"
+        upstream_headers:
+          - "Authorization"
+          - "X-Identity-Id"
+          - "X-Identity-Traits"
+        status_code: 401
+        message: "Unauthorized"
 
 #END
