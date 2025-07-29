@@ -505,4 +505,18 @@ routes:
         status_code: 401
         message: "Unauthorized"
 
+  -
+    id: public-fcm-sms-svc
+    hosts:
+      - api6-vlo.osdev.cloud
+    uris:
+      - /fcm
+      - /fcm/*
+      - /health
+      - /stats
+    upstream:
+      nodes:
+        "192.168.24.103:8699": 1
+      type: roundrobin  
+
 #END
