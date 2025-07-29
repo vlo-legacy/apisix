@@ -113,8 +113,6 @@ routes:
       - /v1/block-by-serial-phone-number/*
       - /v1/block-countries
       - /v1/block-countries/*
-      - /v1/block-settings
-      - /v1/block-settings/*
     methods:
       - POST
       - GET
