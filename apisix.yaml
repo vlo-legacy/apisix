@@ -109,6 +109,12 @@ routes:
       - /v1/contact-request/*
       - /v1/countries/*
       - /v1/banks/*
+      - /v1/block-by-serial-phone-number
+      - /v1/block-by-serial-phone-number/*
+      - /v1/block-countries
+      - /v1/block-countries/*
+      - /v1/block-settings
+      - /v1/block-settings/*
     methods:
       - POST
       - GET
