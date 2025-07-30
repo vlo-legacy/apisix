@@ -69,6 +69,7 @@ routes:
       - /v1/search/phone-numbers/*
       - /v1/user-searches/searchers
       - /v1/user-searches/searchers/*
+      - /v1/cms/search/*
     upstream:
       nodes:
         "192.168.24.103:8606": 1
