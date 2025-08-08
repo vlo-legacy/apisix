@@ -250,8 +250,7 @@ routes:
       - /internal/v1
       - /internal/v1/*
       - /v1/profiles
-      - /v1/profiles/*
-      - /v1/profiles/me/private-mode
+      - /v1/profiles/**
       - /v1/preferences
       - /v1/preferences/*
       - /v1/block-settings
