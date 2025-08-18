@@ -317,6 +317,7 @@ routes:
     uris:
       - /v1/phone-numbers
       - /v1/phone-numbers/*
+      - /v1/cms/*
     upstream:
       nodes:
         "192.168.24.103:8609": 1
