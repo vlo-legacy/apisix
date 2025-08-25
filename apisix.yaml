@@ -317,6 +317,7 @@ routes:
     uris:
       - /v1/phone-numbers
       - /v1/phone-numbers/*
+      - /v1/cms/phone-numbers/*
       - /v1/cms/search/*
       - /v1/cms/phone-reports/*
       - /v1/cms/phone-reports
