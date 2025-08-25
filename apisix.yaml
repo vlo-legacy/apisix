@@ -71,6 +71,7 @@ routes:
       - /v1/user-searches/searchers/*
       - /v1/cms/search/*
       - /v1/cms/search-limits/*
+      - /v1/cms/search-limits
       - /v1/search/hotlines
       - /v1/search/hotlines/*
     upstream:
