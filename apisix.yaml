@@ -69,7 +69,8 @@ routes:
       - /v1/search/phone-numbers/*
       - /v1/user-searches/searchers
       - /v1/user-searches/searchers/*
-      - /v1/cms/**
+      - /v1/cms/search/*
+      - /v1/cms/search-limits/*
       - /v1/search/hotlines
       - /v1/search/hotlines/*
     upstream:
