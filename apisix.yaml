@@ -74,6 +74,7 @@ routes:
       - /v1/cms/search-limits
       - /v1/search/hotlines
       - /v1/search/hotlines/*
+      - /v1/search/all
     upstream:
       nodes:
         "192.168.24.103:8606": 1
