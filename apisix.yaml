@@ -318,7 +318,7 @@ routes:
       - api6-vlo.osdev.cloud
       - cms-vlo.osdev.cloud
     uris:
-      - /v1/phone-numbers/
+      - /v1/phone-numbers/**
       - /v1/cms/phone-numbers/*
       - /v1/cms/search/*
       - /v1/cms/phone-reports/*
