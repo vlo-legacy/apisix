@@ -319,6 +319,7 @@ routes:
       - cms-vlo.osdev.cloud
     uris:
       - /v1/phone-numbers
+      - /v1/phone-numbers/*/phone-reports/me
       - /v1/phone-numbers/**
       - /v1/cms/phone-numbers/*
       - /v1/cms/search/*
