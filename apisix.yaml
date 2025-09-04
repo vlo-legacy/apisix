@@ -119,6 +119,7 @@ routes:
       - /v1/block-by-serial-phone-number/*
       - /v1/block-countries
       - /v1/block-countries/*
+      - /v1/cms/phone-numbers/*
     methods:
       - POST
       - GET
