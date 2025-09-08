@@ -120,6 +120,7 @@ routes:
       - /v1/block-countries
       - /v1/block-countries/*
       - /v1/cms/phone-number/*
+      - /open/providers
     methods:
       - POST
       - GET
