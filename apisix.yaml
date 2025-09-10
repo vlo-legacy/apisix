@@ -117,6 +117,8 @@ routes:
       - /v1/block-by-serial-phone-number/*
       - /v1/block-countries
       - /v1/block-countries/*
+      - /v1/cms/phone-number/*
+      - /open/providers
     methods:
       - POST
       - GET
@@ -310,9 +312,8 @@ routes:
       - api6-vlo.osdev.cloud
       - cms-vlo.osdev.cloud
     uris:
-      - /v1/phone-numbers
-      - /v1/phone-numbers/*
-      - /v1/cms/phone-numbers/*
+      - /v1/phone-numbers/**
+      - /v1/cms/phone-numbers/**
       - /v1/cms/search/*
       - /v1/cms/phone-reports/*
       - /v1/cms/phone-reports
