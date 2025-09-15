@@ -317,6 +317,9 @@ routes:
       - /v1/cms/search/*
       - /v1/cms/phone-reports/*
       - /v1/cms/phone-reports
+      - /v1/cms/spam-label
+      - /v1/cms/spam-label/**
+      - /v1/spam-label
     upstream:
       nodes:
         "192.168.24.103:8609": 1
