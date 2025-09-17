@@ -39,6 +39,7 @@ routes:
           - "X-Identity-Id"
           - "X-Session-Id"
           - "X-Device-Id"
+          - "X-User-Role"
         status_code: 401
         message: "Unauthorized"
 
@@ -86,6 +87,7 @@ routes:
         upstream_headers:
           - "Authorization"
           - "X-Identity-Id"
+          - "X-User-Role"
         status_code: 401
         message: "Unauthorized"
   
@@ -137,6 +139,7 @@ routes:
         upstream_headers:
           - "Authorization"
           - "X-Identity-Id"
+          - "X-User-Role"
         status_code: 401
         message: "Unauthorized"
   
@@ -160,6 +163,7 @@ routes:
         upstream_headers:
           - "Authorization"      
           - "X-Identity-Id"
+          - "X-User-Role"
         status_code: 401
         message: "Unauthorized"
 
@@ -182,6 +186,7 @@ routes:
         upstream_headers:
           - "Authorization"
           - "X-Identity-Id"
+          - "X-User-Role"
         status_code: 401
         message: "Unauthorized"
 
@@ -235,6 +240,7 @@ routes:
         upstream_headers:
           - "Authorization"
           - "X-Identity-Id"
+          - "X-User-Role"
         status_code: 401
         message: "Unauthorized"
 
@@ -278,6 +284,7 @@ routes:
         upstream_headers:
           - "Authorization"
           - "X-Identity-Id"
+          - "X-User-Role"
         status_code: 401
         message: "Unauthorized"
 
@@ -303,6 +310,7 @@ routes:
         upstream_headers:
           - "Authorization"
           - "X-Identity-Id"
+          - "X-User-Role"
         status_code: 401
         message: "Unauthorized"
 
@@ -329,6 +337,7 @@ routes:
         upstream_headers:
           - "Authorization"
           - "X-Identity-Id"
+          - "X-User-Role"
         status_code: 401
         message: "Unauthorized"
 
@@ -373,6 +382,7 @@ routes:
           - "X-Identity-Id"
           - "X-Session-Id"
           - "X-Device-Id"
+          - "X-User-Role"
         status_code: 401
         message: "Unauthorized"
 
@@ -397,6 +407,7 @@ routes:
           - "X-Identity-Id"
           - "X-Session-Id"
           - "X-Device-Id"
+          - "X-User-Role"
         status_code: 401
         message: "Unauthorized"
 
@@ -465,6 +476,7 @@ routes:
           - "X-Identity-Id"
           - "X-Session-Id"
           - "X-Device-Id"
+          - "X-User-Role"
           - "User-Tier"
         status_code: 401
         message: "Unauthorized"
@@ -499,6 +511,7 @@ routes:
         upstream_headers:
           - "Authorization"
           - "X-Identity-Id"
+          - "X-User-Role"
         status_code: 401
         message: "Unauthorized"
 
