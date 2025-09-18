@@ -5,8 +5,15 @@ routes:
       - api6-vlo.osdev.cloud
       - cms-vlo.osdev.cloud
     uris: 
-      - /self-service/*
-      - /sessions/*
+      - /self-service/login/api
+      - /self-service/login
+      - /self-service/login/*
+      - /self-service/registration/api
+      - /self-service/registration/api/*
+      - /self-service/registration
+      - /self-service/registration/*
+      - /sessions/whoami
+      - /sessions/whoami/*
     upstream:
       nodes:
         "192.168.24.103:4433": 1
