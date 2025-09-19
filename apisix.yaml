@@ -32,6 +32,7 @@ routes:
       - /api/identities
       - /api/identities/*
       - /self-service/logout/api
+      - /ory-admin/*
     upstream:
       nodes:
         "192.168.24.103:4435": 1
