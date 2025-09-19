@@ -548,7 +548,7 @@ routes:
       - /v1/bank-account
       - /v1/bank-account/*
       - /v1/cms/bank-account
-      - /v1/cms/bank-account/*
+      - /v1/cms/bank-account/**
     upstream:
       nodes:
         "192.168.24.103:8616": 1
