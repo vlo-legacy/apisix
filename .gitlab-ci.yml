@@ -9,7 +9,7 @@ variables:
 
 deploy_apisix_config:
   stage: deploy
-  image: alpine:latest
+  image: alpine:3.19
   tags:
     - docker
   before_script:
