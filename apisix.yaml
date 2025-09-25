@@ -217,7 +217,7 @@ routes:
       - cms-vlo.osdev.cloud
     uris:
       - /v1/countries
-      - /v1/banks
+      # - /v1/banks
       - /public/countries
       - /public/banks
     upstream:
