@@ -549,7 +549,7 @@ routes:
       - /v1/bank-account/*
       - /v1/cms/bank-account
       - /v1/cms/bank-account/**
-      - /v1/bank
+      - /v1/banks
       - /v1/cms/bank
       - /v1/cms/bank/**
     upstream:
