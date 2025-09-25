@@ -219,7 +219,7 @@ routes:
       - /v1/countries
       # - /v1/banks
       - /public/countries
-      - /public/banks
+      # - /public/banks
     upstream:
       nodes:
         "192.168.24.103:8607": 1
@@ -540,6 +540,24 @@ routes:
       type: roundrobin  
 
   -
+    id: vlo-bank-account-svc-public
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
+    uris:
+      - /v1/banks
+    upstream:
+      nodes:
+        "192.168.24.103:8616": 1
+      type: roundrobin
+    methods:
+      - POST
+      - GET
+      - PUT
+      - DELETE
+      - PATCH
+
+  -
     id: vlo-bank-account-svc
     hosts:
       - api6-vlo.osdev.cloud
@@ -549,7 +567,7 @@ routes:
       - /v1/bank-account/*
       - /v1/cms/bank-account
       - /v1/cms/bank-account/**
-      - /v1/banks
+      # - /v1/banks
       - /v1/cms/bank
       - /v1/cms/bank/**
     upstream:
