@@ -58,6 +58,7 @@ routes:
       - cms-vlo.osdev.cloud
     uris: 
       - /api/identities:checkExistence
+      - /api/otp:provider-update-hook
     upstream:
       nodes:
         "192.168.24.103:4435": 1
