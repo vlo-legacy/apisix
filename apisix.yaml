@@ -4,6 +4,8 @@ routes:
     hosts:
       - api6-vlo.osdev.cloud
       - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
     uris: 
       - /self-service/login/api
       - /self-service/login
@@ -30,6 +32,8 @@ routes:
     hosts:
       - api6-vlo.osdev.cloud
       - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
     uris: 
       - /api/identities
       - /api/identities/*
@@ -58,6 +62,8 @@ routes:
     hosts:
       - api6-vlo.osdev.cloud
       - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
     uris: 
       - /api/identities:checkExistence
       - /api/otp:provider-update-hook
@@ -71,6 +77,8 @@ routes:
     hosts:
       - api6-vlo.osdev.cloud
       - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
     uris: 
       - /v1/search-histories
       - /v1/search-histories/*
@@ -107,6 +115,8 @@ routes:
     hosts:
       - api6-vlo.osdev.cloud
       - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
     uris:
       - /v1/contacts
       - /v1/contacts/*
@@ -158,6 +168,8 @@ routes:
     hosts:
       - api6-vlo.osdev.cloud
       - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
     uris:
       - /v1/logs
       - /v1/logs/*
@@ -182,6 +194,8 @@ routes:
     hosts:
       - api6-vlo.osdev.cloud
       - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
     uris:
       - /cms/v1/*
     upstream:
@@ -205,6 +219,8 @@ routes:
     hosts:
       - api6-vlo.osdev.cloud
       - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
     uris:
       - /cms/v1/policy/webview/
       - /cms/v1/policy/webview/*
@@ -218,6 +234,8 @@ routes:
     hosts:
       - api6-vlo.osdev.cloud
       - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
     uris:
       - /v1/countries
       # - /v1/banks
@@ -233,6 +251,8 @@ routes:
     hosts:
       - api6-vlo.osdev.cloud
       - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
     uris:
       - /v1/scores
       - /v1/scores/*
@@ -259,6 +279,8 @@ routes:
     hosts:
       - api6-vlo.osdev.cloud
       - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
     uris:
       - /v1/users
       - /v1/users/* 
@@ -303,6 +325,8 @@ routes:
     hosts:
       - api6-vlo.osdev.cloud
       - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
     uris:
       - /v1/user-send-sms
       - /v1/user-send-sms/*
@@ -329,6 +353,8 @@ routes:
     hosts:
       - api6-vlo.osdev.cloud
       - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
     uris:
       - /v1/phone-numbers/**
       - /v1/cms/phone-numbers/**
@@ -359,6 +385,8 @@ routes:
     hosts:
       - api6-vlo.osdev.cloud
       - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
     uris: 
       - /v1/file
       - /v1/file/*
@@ -374,6 +402,8 @@ routes:
     hosts:
       - api6-vlo.osdev.cloud
       - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
     uris: 
       - /v1/file
       - /v1/file/*
@@ -404,6 +434,8 @@ routes:
     hosts:
       - api6-vlo.osdev.cloud
       - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
     uris:
       - /analysis/*
     upstream:
@@ -428,6 +460,7 @@ routes:
     id: public-vlo-pir-svc
     hosts:
       - api6-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
     uris:
       - /.well-known/private-token-issuer-directory
     upstream:
@@ -439,6 +472,7 @@ routes:
     id: vlo-query-pir-svc
     hosts:
       - api6-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
     uris:
       - /key
       - /queries
@@ -452,6 +486,7 @@ routes:
     id: vlo-conect-pir-svc
     hosts:
       - api6-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
     uris:
       - /token-key-for-user-token
       - /issue
@@ -497,6 +532,7 @@ routes:
     id: vlo-fe
     hosts:
       - cms-vlo.osdev.cloud
+      - cms-vlo.f19services.dev
     uris: 
       - /*
     upstream:
@@ -508,6 +544,8 @@ routes:
     hosts:
       - api6-vlo.osdev.cloud
       - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
     uris: 
       - /v1/notifications/*
       - /v1/templates
@@ -532,6 +570,7 @@ routes:
     id: public-fcm-sms-svc
     hosts:
       - api6-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
     uris:
       - /fcm
       - /fcm/*
@@ -547,6 +586,8 @@ routes:
     hosts:
       - api6-vlo.osdev.cloud
       - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
     uris:
       - /v1/banks
     upstream:
@@ -565,6 +606,8 @@ routes:
     hosts:
       - api6-vlo.osdev.cloud
       - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
     uris:
       - /v1/bank-account
       - /v1/bank-account/*
