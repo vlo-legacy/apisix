@@ -12,6 +12,8 @@ routes:
       - /self-service/registration/api/*
       - /self-service/registration
       - /self-service/registration/*
+      - /self-service/settings
+      - /self-service/settings/*
       - /sessions/whoami
       - /sessions/whoami/*
     upstream:
