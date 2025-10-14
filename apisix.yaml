@@ -282,6 +282,7 @@ routes:
       - api6-vlo.f19services.dev
       - cms-vlo.f19services.dev
     uris:
+      - /graphql
       - /v1/users
       - /v1/users/* 
       - /internal/v1
