@@ -696,4 +696,88 @@ routes:
         status_code: 401
         message: "Unauthorized"
     
+  -
+    id: vlo-infomation-svc
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
+    uris:
+      - /v1/contacts
+      - /v1/contacts/*
+      - /v1/name
+      - /v1/name/*
+      - /v1/phone-number-names
+      - /v1/phone-number-names/*
+      - /v1/bank-account-blacklist
+      - /v1/bank-account-blacklist/*
+      - /v1/spam-list
+      - /v1/spam-list/*
+      - /v1/key-exchange
+      - /v1/key-exchange/*
+      - /v1/tax
+      - /v1/tax/*
+      - /v1/contact-request
+      - /v1/contact-request/*
+      - /v1/countries/*
+      - /v1/block-by-serial-phone-number
+      - /v1/block-by-serial-phone-number/*
+      - /v1/block-countries
+      - /v1/block-countries/*
+      - /v1/cms/phone-number/*
+      - /open/providers
+    methods:
+      - POST
+      - GET
+      - PUT
+      - DELETE
+      - PATCH
+    upstream:
+      nodes:
+        "192.168.24.103:8618": 1
+      type: roundrobin
+    plugins:
+      forward-auth:
+        uri: http://192.168.24.103:4456/decisions/auth-internal-service
+        request_headers:
+          - "Authorization"
+        upstream_headers:
+          - "Authorization"
+          - "X-Identity-Id"
+          - "X-User-Role"
+        status_code: 401
+        message: "Unauthorized"
+
+  -
+    id: vlo-infomation-graphql-svc
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
+    uri: /info/graphql
+    methods:
+      - POST
+      - GET
+      - PUT
+      - DELETE
+      - PATCH
+    upstream:
+      nodes:
+        "192.168.24.103:8618": 1
+      type: roundrobin
+    plugins:
+      proxy-rewrite:
+        uri: /graphql
+      forward-auth:
+        uri: http://192.168.24.103:4456/decisions/auth-internal-service
+        request_headers:
+          - "Authorization"
+        upstream_headers:
+          - "Authorization"
+          - "X-Identity-Id"
+          - "X-User-Role"
+        status_code: 401
+        message: "Unauthorized"
 #END
