@@ -328,9 +328,6 @@ routes:
       - api6-vlo.f19services.dev
       - cms-vlo.f19services.dev
     uri: /user/graphql
-    plugins:
-      proxy-rewrite:
-        uri: /graphql
     upstream:
       nodes:
         "192.168.24.103:8602": 1
@@ -342,6 +339,8 @@ routes:
       - DELETE
       - PATCH
     plugins:
+      proxy-rewrite:
+        uri: /graphql
       forward-auth:
         uri: http://192.168.24.103:4456/decisions/auth-internal-service
         request_headers:
