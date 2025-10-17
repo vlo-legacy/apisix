@@ -241,6 +241,32 @@ routes:
         message: "Unauthorized"
 
   -
+    id: vlo-cms-graph-svc
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
+    uri: /cms/graphql
+    upstream:
+      nodes:
+        "192.168.24.103:8604": 1
+      type: roundrobin
+    plugins:
+      proxy-rewrite:
+        uri: /graphql
+      forward-auth:
+        uri: http://192.168.24.103:4456/decisions/auth-internal-service
+        request_headers:
+          - "Authorization"
+        upstream_headers:
+          - "Authorization"
+          - "X-Identity-Id"
+          - "X-User-Role"
+        status_code: 401
+        message: "Unauthorized"
+
+  -
     id: vlo-cms-public-svc
     hosts:
       - api6-vlo.osdev.cloud
@@ -613,6 +639,32 @@ routes:
         "192.168.24.103:8610": 1
       type: roundrobin
     plugins:
+      forward-auth:
+        uri: http://192.168.24.103:4456/decisions/auth-internal-service
+        request_headers:
+          - "Authorization"
+        upstream_headers:
+          - "Authorization"
+          - "X-Identity-Id"
+          - "X-User-Role"
+        status_code: 401
+        message: "Unauthorized"
+
+  -
+    id: vlo-notification-graph-route
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
+    uri: /notification/graphql
+    upstream:
+      nodes:
+        "192.168.24.103:8610": 1
+      type: roundrobin
+    plugins:
+      proxy-rewrite:
+        uri: /graphql
       forward-auth:
         uri: http://192.168.24.103:4456/decisions/auth-internal-service
         request_headers:
