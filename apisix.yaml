@@ -327,8 +327,7 @@ routes:
       - cms-vlo.osdev.cloud
       - api6-vlo.f19services.dev
       - cms-vlo.f19services.dev
-    uris:
-      - /user/graphql
+    uri: /user/graphql
     plugins:
       proxy-rewrite:
         uri: /graphql
