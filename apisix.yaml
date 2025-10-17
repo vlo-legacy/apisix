@@ -109,6 +109,32 @@ routes:
           - "X-User-Role"
         status_code: 401
         message: "Unauthorized"
+
+  -
+    id: vlo-search-graph-route
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
+    uri: /search/graphql
+    upstream:
+      nodes:
+        "192.168.24.103:8606": 1
+      type: roundrobin
+    plugins:
+      proxy-rewrite:
+        uri: /graphql
+      forward-auth:
+        uri: http://192.168.24.103:4456/decisions/auth-internal-service
+        request_headers:
+          - "Authorization"
+        upstream_headers:
+          - "Authorization"
+          - "X-Identity-Id"
+          - "X-User-Role"
+        status_code: 401
+        message: "Unauthorized"
   
   -
     id: vlo-contact-svc
@@ -163,31 +189,31 @@ routes:
         status_code: 401
         message: "Unauthorized"
   
-  -
-    id: vlo-logging-svc
-    hosts:
-      - api6-vlo.osdev.cloud
-      - cms-vlo.osdev.cloud
-      - api6-vlo.f19services.dev
-      - cms-vlo.f19services.dev
-    uris:
-      - /v1/logs
-      - /v1/logs/*
-    upstream:
-      nodes:
-        "192.168.24.103:8605": 1
-      type: roundrobin
-    plugins:
-      forward-auth:
-        uri: http://192.168.24.103:4456/decisions/auth-internal-service
-        request_headers:
-          - "Authorization"
-        upstream_headers:
-          - "Authorization"      
-          - "X-Identity-Id"
-          - "X-User-Role"
-        status_code: 401
-        message: "Unauthorized"
+  # -
+  #   id: vlo-logging-svc
+  #   hosts:
+  #     - api6-vlo.osdev.cloud
+  #     - cms-vlo.osdev.cloud
+  #     - api6-vlo.f19services.dev
+  #     - cms-vlo.f19services.dev
+  #   uris:
+  #     - /v1/logs
+  #     - /v1/logs/*
+  #   upstream:
+  #     nodes:
+  #       "192.168.24.103:8605": 1
+  #     type: roundrobin
+  #   plugins:
+  #     forward-auth:
+  #       uri: http://192.168.24.103:4456/decisions/auth-internal-service
+  #       request_headers:
+  #         - "Authorization"
+  #       upstream_headers:
+  #         - "Authorization"      
+  #         - "X-Identity-Id"
+  #         - "X-User-Role"
+  #       status_code: 401
+  #       message: "Unauthorized"
 
   -
     id: vlo-cms-svc
@@ -246,33 +272,33 @@ routes:
         "192.168.24.103:8607": 1
       type: roundrobin
       
-  -
-    id: vlo-score-svc
-    hosts:
-      - api6-vlo.osdev.cloud
-      - cms-vlo.osdev.cloud
-      - api6-vlo.f19services.dev
-      - cms-vlo.f19services.dev
-    uris:
-      - /v1/scores
-      - /v1/scores/*
-      - /v1/external/scores
-      - /v1/external/scores/*
-    upstream:
-      nodes:
-        "192.168.24.103:8603": 1
-      type: roundrobin
-    plugins:
-      forward-auth:
-        uri: http://192.168.24.103:4456/decisions/auth-internal-service
-        request_headers:
-          - "Authorization"
-        upstream_headers:
-          - "Authorization"
-          - "X-Identity-Id"
-          - "X-User-Role"
-        status_code: 401
-        message: "Unauthorized"
+  # -
+  #   id: vlo-score-svc
+  #   hosts:
+  #     - api6-vlo.osdev.cloud
+  #     - cms-vlo.osdev.cloud
+  #     - api6-vlo.f19services.dev
+  #     - cms-vlo.f19services.dev
+  #   uris:
+  #     - /v1/scores
+  #     - /v1/scores/*
+  #     - /v1/external/scores
+  #     - /v1/external/scores/*
+  #   upstream:
+  #     nodes:
+  #       "192.168.24.103:8603": 1
+  #     type: roundrobin
+  #   plugins:
+  #     forward-auth:
+  #       uri: http://192.168.24.103:4456/decisions/auth-internal-service
+  #       request_headers:
+  #         - "Authorization"
+  #       upstream_headers:
+  #         - "Authorization"
+  #         - "X-Identity-Id"
+  #         - "X-User-Role"
+  #       status_code: 401
+  #       message: "Unauthorized"
 
   -
     id: vlo-user-svc
