@@ -282,7 +282,6 @@ routes:
       - api6-vlo.f19services.dev
       - cms-vlo.f19services.dev
     uris:
-      - /graphql
       - /v1/users
       - /v1/users/* 
       - /internal/v1
@@ -299,6 +298,40 @@ routes:
       - /v1/family-relationships/*
       - /v1/social-media-links
       - /v1/social-media-links/*
+    upstream:
+      nodes:
+        "192.168.24.103:8602": 1
+      type: roundrobin
+    methods:
+      - POST
+      - GET
+      - PUT
+      - DELETE
+      - PATCH
+    plugins:
+      forward-auth:
+        uri: http://192.168.24.103:4456/decisions/auth-internal-service
+        request_headers:
+          - "Authorization"
+        upstream_headers:
+          - "Authorization"
+          - "X-Identity-Id"
+          - "X-User-Role"
+        status_code: 401
+        message: "Unauthorized"
+
+  -
+    id: vlo-user-graph-svc
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
+    uris:
+      - /user/graphql
+    plugins:
+      proxy-rewrite:
+        uri: /graphql
     upstream:
       nodes:
         "192.168.24.103:8602": 1
