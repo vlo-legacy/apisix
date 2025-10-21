@@ -252,6 +252,9 @@ routes:
       nodes:
         "192.168.24.103:8604": 1
       type: roundrobin
+    methods:
+      - POST
+      - GET
     plugins:
       proxy-rewrite:
         uri: /graphql
