@@ -546,6 +546,37 @@ routes:
         message: "Unauthorized"
 
   -
+    id: vlo-file-graphql-svc
+    hosts:
+      - api6-vlo.osdev.cloud
+      - cms-vlo.osdev.cloud
+      - api6-vlo.f19services.dev
+      - cms-vlo.f19services.dev
+    uri: /file/graphql
+    methods:
+      - POST
+      - GET
+    upstream:
+      nodes:
+        "192.168.24.103:8611": 1
+      type: roundrobin
+    plugins:
+      proxy-rewrite:
+        uri: /graphql
+      forward-auth:
+        uri: http://192.168.24.103:4456/decisions/auth-internal-service
+        request_headers:
+          - "Authorization"
+        upstream_headers:
+          - "Authorization"
+          - "X-Identity-Id"
+          - "X-Session-Id"
+          - "X-Device-Id"
+          - "X-User-Role"
+        status_code: 401
+        message: "Unauthorized"
+
+  -
     id: vlo-analysis-svc
     hosts:
       - api6-vlo.osdev.cloud
