@@ -255,6 +255,9 @@ routes:
     methods:
       - POST
       - GET
+      - PUT
+      - DELETE
+      - PATCH
     plugins:
       proxy-rewrite:
         uri: /graphql
