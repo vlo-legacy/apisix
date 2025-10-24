@@ -506,6 +506,7 @@ routes:
     uris: 
       - /v1/file
       - /v1/file/*
+      - /static/*
     methods:
       - GET
     upstream:
